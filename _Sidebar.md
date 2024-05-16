@@ -1,0 +1,1 @@
+This project isn't affiliated with Discord Inc.
