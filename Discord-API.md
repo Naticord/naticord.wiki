@@ -43,3 +43,58 @@ If we want to implement 2FA we are going to need to keep track of those 2 above.
 ```
 
 The code is the code from the 2FA app (Google Authenticator or Authy) and the ticket is what we have recieved earlier from the email endpoint. Once have both set up correctly you can then send it to the API and the response will be the token.
+
+### User information
+So now that you have the token from either the easy route (token login) or long route (email login) you can now fetch user information. You need to make a request to `https://discord.com/api/v9/users/@me` which brings back a few things. Here's an example:
+
+```
+{
+	"id": "1125800117245591613",
+	"username": "pb4l",
+	"avatar": "d77e86a5651efb4abb38762d6d29b2de",
+	"discriminator": "0",
+	"public_flags": 0,
+	"flags": 0,
+	"banner": null,
+	"accent_color": 0,
+	"global_name": "pat",
+	"avatar_decoration_data": null,
+	"banner_color": "#000000",
+	"clan": null,
+	"mfa_enabled": true,
+	"locale": "en-US",
+	"premium_type": 0,
+	"email": "redacted for privacy",
+	"verified": true,
+	"phone": "redacted for privacy",
+	"nsfw_allowed": true,
+	"linked_users": [],
+	"purchased_flags": 10,
+	"bio": "hi \nhttps://pronouns.page/@patricktbp\n- i code sometimes\n- android fanboy \n- windows xp - 7 fan\n- taken ❤️",
+	"authenticator_types": [
+		2
+	]
+}
+```
+
+Here's an example of each:
+
+`id` is the user ID. This may be useful at times but not always.
+
+`username` is the username (hence the name). This is not the display name.
+
+`avatar` is the avatar ID. You can combine this with `https://cdn.discordapp.com/avatars/{user id}/{avatar id}.png` to get the avatar.
+
+`discriminator` use to be the #0001 part of usernames. This is just blank since Discord has switched to a different style.
+
+`public_flags` I really don't know tbh, this isn't used though so it doesn't matter in most cases.
+
+`flags` same as `public_flags`.
+
+`banner` I'm guessing this is referring to the Nitro custom banners. Not really useful.
+
+`accent_color` is most likely the Nitro profile colors.
+
+`global_name` is the display name. This will be most likely what you'll use for your client but keep `username` as a backup.
+
+
