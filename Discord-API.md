@@ -97,4 +97,30 @@ Here's an example of each:
 
 `global_name` is the display name. This will be most likely what you'll use for your client but keep `username` as a backup.
 
+`avatar_decoration_data` is mostly likely for the new avatar decorations.
 
+`banner_color` is the color of the banner on your profile.
+
+`clan` I really don't know what this is. Probably a clan feature idk.
+
+`mfa_enabled` means 2FA is enabled.
+
+`locale` is what language Discord is in.
+
+`premium_type` this refers to what Nitro you have (Nitro Basic / Nitro)
+
+`email` quite obvious innit?
+
+`verified` means your phone number is verified.
+
+`phone` also quite obvious innit?
+
+`nsfw_allowed` means NSFW content is allowed.
+
+`linked_users` is what things do you have linked to your Discord account (Spotify, Reddit etc.)
+
+`purchased_flags` this is how many times you have bought something from Discord
+
+`bio` also ALSO quite obvious innit?
+
+`authenticator_types` means how many things do you have that you can login with.
