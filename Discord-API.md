@@ -124,3 +124,91 @@ Here's an example of each:
 `bio` also ALSO quite obvious innit?
 
 `authenticator_types` means how many things do you have that you can login with.
+
+### Getting friends / servers
+Now, i'm obviously not gonna paste in my entire friends JSON. I want to keep them private but here's what an example of a friend's JSON data looks like:
+
+```
+{
+	"id": "channel id",
+	"type": friend type,
+	"nickname": "friend nickname",
+	"user": {
+		"id": "user id",
+		"username": "chosen username",
+		"global_name": "chosen display name",
+		"avatar": "avatar data",
+		"avatar_decoration_data": avatar decoration data,
+		"discriminator": "this doesnt matter",
+		"public_flags": idk what this is,
+		"clan": same as public_flags
+	},
+	"since": "when they have joined"
+}
+```
+
+You can get this information by using the endpoint: `https://discord.com/api/v9/users/@me/relationships`.
+
+You can also get servers by using the endpoint: `https://discord.com/api/v9/users/@me/guilds`.
+
+The server JSON will look like this:
+
+```
+{
+	"id": "1234132703222431784",
+	"name": "Naticord",
+	"icon": "202149d2c3f7d25ecad19142996ef89a",
+	"owner": true,
+	"permissions": "2251799813685247",
+	"features": [
+		"COMMUNITY",
+		"SOUNDBOARD",
+		"NEWS"
+	]
+}
+```
+
+This is quite easy to understand. You can parse this to make it look like an actual server.
+
+### Getting messages
+You can easily get messages by combining your friends channel ID from earlier and an API endpoint `https://discord.com/api/v9/channels/{channel id}/messages`
+
+Once done you'll get the last 50 messages of a person. You can use `?limit={number}` to limit the number of messages sent back. You also need to reverse the messages as Discord sends the newest message at the top and not the bottom.
+
+### Sending messages
+Using the API endpoint from earlier in [Getting Messages](https://github.com/Naticord/naticord/wiki/Discord-API#getting-messages) you can send some JSON data to the API and send a message. Here's a code snippet from Naticord:
+
+```c#
+private void SendMessage()
+{
+    string message = messageBox.Text.Trim();
+    if (!string.IsNullOrEmpty(message))
+    {
+        try
+        {
+            var postData = new { content = message };
+            string jsonPostData = JsonConvert.SerializeObject(postData);
+
+            using (var client = new WebClient())
+            {
+                byte[] byteArray = Encoding.UTF8.GetBytes(jsonPostData);
+                client.Headers[HttpRequestHeader.ContentType] = "application/json";
+                client.Headers[HttpRequestHeader.Authorization] = AccessToken;
+                byte[] responseArray = client.UploadData($"{DiscordApiBaseUrl}channels/{ChatID}/messages", "POST", byteArray);
+                string response = Encoding.UTF8.GetString(responseArray);
+            }
+
+            messageBox.Clear();
+        }
+        catch (WebException ex)
+        {
+            ShowErrorMessage("Failed to send message", ex);
+        }
+    }
+}
+``` 
+
+You can see that it uploads data to the API by using a POST req. You might have to convert this to your language of choice when coding. 
+
+### WIP
+Just remember this page isn't complete and will be updated over time.
